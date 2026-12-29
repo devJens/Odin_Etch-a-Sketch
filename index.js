@@ -1,8 +1,12 @@
-// Add a button on the top of the screen that will send the user a popup asking for the number of squares per side for the new grid. Once entered, the existing grid should be removed, and a new grid should be generated in the same total space as before (e.g., 960px wide) so that you’ve got a new sketch pad.
-// Tip: Set the limit for the user input to a maximum of 100. A larger number of squares results in more computer resources being used, potentially causing delays, freezing, or crashing that we want to prevent.
-// Check out prompts.
-// You should be able to enter 64 and have a brand new 64x64 grid pop up without changing the total amount of pixels used.
+// Extra credit
+// Transform the behavior of a square when interacting with the mouse by introducing a series of modifications.
 
+// Rather than squares being the same color throughout the grid, randomize the squares’ RGB values with each interaction.
+// Additionally, implement a progressive darkening effect where each interaction darkens the square by 10%. The goal is to achieve a fully black (or completely colored) square in only ten interactions.
+// Hint: The opacity CSS property is useful here. To learn how to use it, check this MDN docs article about the opacity CSS property.
+
+
+// setting up the grid-container and a function to create a flexible div-grid. Adding an EventListener to all divs to listen for a mouseover
 
 const gridContainer = document.getElementById("grid-container")
 
@@ -17,9 +21,7 @@ function createDivGrid(num) {
         item.style.border = "1px solid black"
         item.setAttribute("class", "etch-div")
 
-        item.addEventListener("mouseover", () => {
-            item.style.backgroundColor = "black"
-        })
+        item.addEventListener("mouseover", (e) => colorGridDivs(e))
 
 
 
@@ -28,6 +30,14 @@ function createDivGrid(num) {
 
 }
 
+// creating a function to color the gridDivs
+
+function colorGridDivs(event) {
+    event.target.style.backgroundColor = "black"
+}
+
+
+// allowing the customer to build a grid on a specific user-input. checking the validation of the input and calling an alert if wrong. creating the grid if valid.
 
 const promptBtn = document.getElementById("prompt-btn")
     promptBtn.addEventListener("click", () => {
@@ -38,6 +48,8 @@ const promptBtn = document.getElementById("prompt-btn")
         createDivGrid(userInput)
     }
 })
+
+// allowing the user to reset the grid and cleaning it from all color
 
 const cleanBtn = document.getElementById("clean-btn")
 cleanBtn.addEventListener("click", () => {
