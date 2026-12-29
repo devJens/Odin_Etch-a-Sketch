@@ -1,13 +1,3 @@
-// Extra credit
-// Transform the behavior of a square when interacting with the mouse by introducing a series of modifications.
-
-// Rather than squares being the same color throughout the grid, randomize the squares’ RGB values with each interaction.
-// Additionally, implement a progressive darkening effect where each interaction darkens the square by 10%. The goal is to achieve a fully black (or completely colored) square in only ten interactions.
-// Hint: The opacity CSS property is useful here. To learn how to use it, check this MDN docs article about the opacity CSS property.
-
-
-// setting up the grid-container and a function to create a flexible div-grid. Adding an EventListener to all divs to listen for a mouseover
-
 const gridContainer = document.getElementById("grid-container")
 
 function createDivGrid(num) {
