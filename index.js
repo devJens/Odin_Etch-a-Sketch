@@ -11,6 +11,7 @@
 const gridContainer = document.getElementById("grid-container")
 
 function createDivGrid(num) {
+    gridContainer.innerHTML = ""
     let divArr = new Array(num * num).fill("")
 
     divArr.forEach(item => {
@@ -30,10 +31,29 @@ function createDivGrid(num) {
 
 }
 
-// creating a function to color the gridDivs
+// creating random colors for every div
+
+function getRandomRGB() {
+    const r = Math.floor(Math.random() * 256)
+    const g = Math.floor(Math.random() * 256)
+    const b = Math.floor(Math.random() * 256)
+
+    return `rgb(${r}, ${g}, ${b})`
+}
+
+
+// creating a function to darken the divs on every mouseover
 
 function colorGridDivs(event) {
-    event.target.style.backgroundColor = "black"
+    let currentOpacity = Number(event.target.style.opacity)
+
+    if (currentOpacity < 1) {
+        currentOpacity += 0.1
+        event.target.style.opacity = currentOpacity
+    }
+
+    event.target.style.backgroundColor = getRandomRGB()
+    
 }
 
 
@@ -54,6 +74,9 @@ const promptBtn = document.getElementById("prompt-btn")
 const cleanBtn = document.getElementById("clean-btn")
 cleanBtn.addEventListener("click", () => {
     let divs = document.querySelectorAll(".etch-div")
-    divs.forEach(item => item.style.backgroundColor = "white")
+    divs.forEach(item => {
+        item.style.backgroundColor = "white"
+        item.style.opacity = ""
+    })
 })
 
