@@ -28,4 +28,20 @@ function createDivGrid(num) {
 
 }
 
-createDivGrid(16)
+
+const promptBtn = document.getElementById("prompt-btn")
+    promptBtn.addEventListener("click", () => {
+    let userInput = window.prompt("Shows your Grid-Row-Length (1-100): ")
+    if(userInput > 100 || userInput < 1 || isNaN(userInput)){
+        alert("Gib eine gültige Zahl zwischen 1 und 100 ein")
+    } else {
+        createDivGrid(userInput)
+    }
+})
+
+const cleanBtn = document.getElementById("clean-btn")
+cleanBtn.addEventListener("click", () => {
+    let divs = document.querySelectorAll(".etch-div")
+    divs.forEach(item => item.style.backgroundColor = "white")
+})
+
